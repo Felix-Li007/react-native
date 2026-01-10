@@ -1,15 +1,25 @@
 import { StyleSheet, Text, View } from 'react-native'
-import React from 'react'
+import { React, useState } from 'react'
 import ThemeView from '../../components/ThemeView'
 import Spacer from '../../components/Spacer'
 import ThemeText from '../../components/ThemeText'
 import { Link } from 'expo-router'
 import ThemeButton from '../../components/ThemeButton'
+import ThemeTextInput from '../../components/ThemeTextInput'
+import { useUser } from '../../hooks/useUser'
 
 const Register = () => {
-    const handleSubmit = () => {
+    const [email, setEmail] = useState('')
+    const [password, setPassword] = useState('')
+    const { user, register } = useUser()
+    const handleSubmit = async () => {
         // Handle login logic here
-        console.log('Login button pressed');
+        console.log('Register button pressed');
+        try {
+            await register(email, password);
+        } catch (error) {
+            console.error('Registration failed:', error);
+        }
     }
     return (
         <ThemeView style={styles.container}>
@@ -17,6 +27,20 @@ const Register = () => {
             <ThemeText title={true} style={{ fontSize: 24, fontWeight: 'bold' }}>
                 Register a New Account
             </ThemeText>
+            <ThemeTextInput
+                placeholder="Email"
+                keyboardType="email-address"
+                style={{ width: '80%', marginBottom: 10 }}
+                onChangeText={setEmail}
+                value={email}
+            />
+            <ThemeTextInput
+                placeholder="Password"
+                secureTextEntry={true}
+                style={{ width: '80%', marginBottom: 10 }}
+                onChangeText={setPassword}
+                value={password}
+            />
             <ThemeButton onPress={handleSubmit}>
                 <Text style={{ color: '#fff', fontSize: 16 }}>Register</Text>
             </ThemeButton>

@@ -6,7 +6,6 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 const ThemeView = ({ style, safe = false, ...props }) => {
     const colorScheme = useColorScheme();
     const theme = COLORS[colorScheme] || COLORS.light;
-
     if (!safe) {
         return (
             <View style={[{ backgroundColor: theme.background }, style]} {...props} />

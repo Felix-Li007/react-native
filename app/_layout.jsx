@@ -10,13 +10,11 @@ const RootLayout = () => {
     const theme = COLORS[colorScheme] || COLORS.light;
     return (
         <>
-            <StatusBar value="auto" />
-            <Stack screenOptions={{ headerStyle: { backgroundColor: theme.background }, headerTintColor: colorScheme === 'dark' ? '#fff' : '#000' }}>
+            <Stack screenOptions={{ headerShown: false, headerStyle: { backgroundColor: theme.background }, headerTintColor: colorScheme === 'dark' ? '#fff' : '#000' }}>
                 <Stack.Screen name="index" options={{ title: 'Home' }} />
-                <Stack.Screen name="about" options={{ title: 'About' }} />
-                {/* <Stack.Screen name="(auth)" options={{ headerShown: false }} /> */}
-                <Stack.Screen name="contact" options={{ title: 'Contact' }} />
-            </Stack>
+                <Stack.Screen name="(auth)" options={{ title: "Login", headerShown: false }} />
+                {/* <Stack.Screen name="(dashboard)" options={{ title: "Dashboard", headerShown: false }} /> */}
+            </Stack >
         </>
     )
 }

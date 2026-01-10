@@ -20,6 +20,9 @@ const Home = () => {
       <Link href="/register" style={{ marginTop: 20, color: 'blue' }}>
         <ThemeText>Register Page</ThemeText>
       </Link>
+      <Link href="/profile" style={{ marginTop: 20, color: 'blue' }}>
+        <ThemeText>Profile Page</ThemeText>
+      </Link>
     </ThemeView>
   )
 }
